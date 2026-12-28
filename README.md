@@ -12,8 +12,12 @@ npm run dev
 ```
 
 - `npm run build` writes the finished site to `build/client`.
-- `npm run preview` serves that build.
+- `npm run preview` serves that build the way GitHub Pages does.
+- `npm test` builds the site and tests it in Chrome and iPhone-sized Safari.
+- `npm run test:ui` does the same in Playwright's visual test runner.
 - `npm run typecheck` checks the TypeScript.
+
+The first time, run `npx playwright install chromium webkit` to download the test browsers.
 
 ## Add a project
 
@@ -23,4 +27,4 @@ This repository is public, so don't commit confidential images or text, even on 
 
 ## Publishing
 
-Every push to `master` is built and published by `.github/workflows/deploy.yml`. Pull requests are only built. In the repository's **Settings > Pages**, **Source** must be set to **GitHub Actions**.
+Every push to `master` is built, tested and published by `.github/workflows/deploy.yml`. If a test fails, nothing is published. Pull requests are only built and tested. In the repository's **Settings > Pages**, **Source** must be set to **GitHub Actions**.
