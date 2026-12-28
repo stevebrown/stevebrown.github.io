@@ -21,12 +21,12 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   if (!project) throw data(null, { status: 404 });
 
   return (
-    <article>
-      <Link className="back-link" to="/">
+    <article className="space-y-4">
+      <Link className="inline-flex items-center gap-2 underline" to="/">
         <ArrowLeft aria-hidden size={18} />
         All projects
       </Link>
-      <h1>{project.title}</h1>
+      <h1 className="text-3xl font-bold">{project.title}</h1>
       {project.body.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}

@@ -2,7 +2,7 @@
 
 Steve Brown's portfolio, a static React site published at <https://stevebrown.github.io/>.
 
-It uses [Vite](https://vite.dev), [React Router](https://reactrouter.com) to write each page out as HTML, [Base UI](https://base-ui.com) components and [Lucide](https://lucide.dev) icons.
+It uses [Vite](https://vite.dev), [React Router](https://reactrouter.com) to write each page out as HTML, [Base UI](https://base-ui.com) components, [Lucide](https://lucide.dev) icons and [Tailwind CSS 4](https://tailwindcss.com). Colors, fonts and other design tokens go in `app/app.css`.
 
 ## Run it locally
 

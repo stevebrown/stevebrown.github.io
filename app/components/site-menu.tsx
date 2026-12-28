@@ -6,17 +6,17 @@ import { projects } from "../data/projects";
 export function SiteMenu() {
   return (
     <Menu.Root>
-      <Menu.Trigger className="menu-trigger">
+      <Menu.Trigger className="inline-flex min-h-11 items-center gap-2 border px-3">
         <MenuIcon aria-hidden size={18} />
         Projects
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={8}>
-          <Menu.Popup className="menu-popup">
+          <Menu.Popup className="border bg-page text-ink">
             {projects.map(({ slug, title }) => (
               <Menu.LinkItem
                 key={slug}
-                className="menu-item"
+                className="block px-4 py-3 data-highlighted:bg-highlight data-highlighted:text-highlight-ink"
                 closeOnClick
                 render={<Link to={`/projects/${slug}`} />}
               >

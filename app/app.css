@@ -1,62 +1,12 @@
-/* Bare layout only. The visual design is still to be decided. */
-:root {
-  color-scheme: light dark;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-}
+@import "tailwindcss";
 
-body {
-  margin: 0;
-}
-
-/* Keeps Base UI popups above the page content. */
-.root {
-  isolation: isolate;
-  max-width: 60rem;
-  margin-inline: auto;
-  padding: 1rem;
-}
-
-.skip-link:not(:focus) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.menu-trigger,
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.menu-trigger {
-  min-height: 2.75rem;
-  padding-inline: 0.75rem;
-  font: inherit;
-}
-
-.menu-popup {
-  border: 1px solid;
-  background: Canvas;
-  color: CanvasText;
-}
-
-.menu-item {
-  display: block;
-  padding: 0.75rem 1rem;
-  color: inherit;
-}
-
-.menu-item[data-highlighted] {
-  background: Highlight;
-  color: HighlightText;
+/*
+ * Design tokens go in @theme, and Tailwind makes utilities from them.
+ * These four use the browser's own colors until the visual design is decided.
+ */
+@theme {
+  --color-page: Canvas;
+  --color-ink: CanvasText;
+  --color-highlight: Highlight;
+  --color-highlight-ink: HighlightText;
 }

@@ -15,23 +15,24 @@ import { site } from "./site";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scheme-light-dark">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
       </head>
-      <body>
-        <div className="root">
-          <a className="skip-link" href="#main">
+      <body className="bg-page text-ink">
+        {/* isolate keeps Base UI popups above the page content. */}
+        <div className="isolate mx-auto max-w-240 p-4">
+          <a className="sr-only focus:not-sr-only focus:underline" href="#main">
             Skip to content
           </a>
-          <header className="site-header">
-            <Link to="/">{site.name}</Link>
+          <header className="flex items-center justify-between">
+            <Link className="underline" to="/">{site.name}</Link>
             <SiteMenu />
           </header>
-          <main id="main" tabIndex={-1}>
+          <main id="main" className="mt-6 space-y-4 outline-none" tabIndex={-1}>
             {children}
           </main>
         </div>
@@ -52,11 +53,11 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <>
       <title>{`${notFound ? "Page not found" : "Something went wrong"} | ${site.name}`}</title>
-      <h1>{notFound ? "Page not found" : "Something went wrong"}</h1>
+      <h1 className="text-3xl font-bold">{notFound ? "Page not found" : "Something went wrong"}</h1>
       <p>
-        <Link to="/">Go to the home page</Link>
+        <Link className="underline" to="/">Go to the home page</Link>
       </p>
-      {import.meta.env.DEV && error instanceof Error ? <pre>{error.stack}</pre> : null}
+      {import.meta.env.DEV && error instanceof Error ? <pre className="overflow-x-auto">{error.stack}</pre> : null}
     </>
   );
 }
