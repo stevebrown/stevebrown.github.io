@@ -1,0 +1,159 @@
+/*
+ * The site's typefaces, served from this site rather than Google Fonts.
+ * Browsers only download the ones a page uses. app/typefaces.ts says which project uses which.
+ */
+@import "@fontsource-variable/radio-canada-big";
+@import "@fontsource-variable/radio-canada";
+@import "@fontsource-variable/gelasio";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/lexend";
+@import "@fontsource-variable/roboto-slab";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/700.css";
+@import "@fontsource/lato/900.css";
+
+/*
+ * Projects that come from a presentation keep its typefaces. These replace the site's
+ * --font-display and --font-sans (in app.css) on that project's page.
+ */
+html[data-typeface="united-healthcare"] {
+  --font-display: "Gelasio Variable", "Gelasio Fallback", Georgia, serif;
+  --font-sans: "Inter Variable", "Inter Fallback", Arial, sans-serif;
+}
+
+html[data-typeface="design-system-playbook"] {
+  --font-display: "Lato", "Lato Fallback", Arial, sans-serif;
+  --font-sans: "Lato", "Lato Fallback", Arial, sans-serif;
+}
+
+html[data-typeface="credit-union-research"] {
+  --font-display: "Roboto Slab Variable", "Roboto Slab Fallback", Georgia, serif;
+  --font-sans: "Lato", "Lato Fallback", Arial, sans-serif;
+}
+
+html[data-typeface="credit-union-storefront"] {
+  --font-display: "Lexend Variable", "Lexend Fallback", Arial, sans-serif;
+  --font-sans: "Lexend Variable", "Lexend Fallback", Arial, sans-serif;
+}
+
+/*
+ * Stand-ins shown while the typefaces load: Arial or Georgia, scaled to take up the same space,
+ * so the page doesn't shift when they arrive.
+ */
+@font-face {
+  font-family: "Radio Canada Big Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 94.97%;
+  ascent-override: 104.77%;
+  descent-override: 32.11%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Radio Canada Fallback";
+  font-weight: 300 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 103.68%;
+  ascent-override: 91.14%;
+  descent-override: 24.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Radio Canada Fallback";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 100.7%;
+  ascent-override: 93.84%;
+  descent-override: 25.32%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Gelasio Fallback";
+  font-weight: 400 500;
+  src: local("Georgia");
+  size-adjust: 100%;
+  ascent-override: 92.77%;
+  descent-override: 34.18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Gelasio Fallback";
+  font-weight: 600 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 100%;
+  ascent-override: 92.77%;
+  descent-override: 34.18%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 106.68%;
+  ascent-override: 90.81%;
+  descent-override: 22.61%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 101.99%;
+  ascent-override: 94.98%;
+  descent-override: 23.65%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Fallback";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 109.5%;
+  ascent-override: 91.32%;
+  descent-override: 22.83%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lexend Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 108.11%;
+  ascent-override: 92.5%;
+  descent-override: 23.12%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Roboto Slab Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 92.95%;
+  ascent-override: 112.74%;
+  descent-override: 29.16%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lato Fallback";
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 97.94%;
+  ascent-override: 100.78%;
+  descent-override: 21.75%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Lato Fallback";
+  font-weight: 700 900;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 92.43%;
+  ascent-override: 106.79%;
+  descent-override: 23.05%;
+  line-gap-override: 0%;
+}

@@ -7,18 +7,27 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useParams,
 } from "react-router";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { SiteMenu } from "./components/site-menu";
+import { findProject } from "./data/projects";
 import { site } from "./site";
+import { typefaceFiles } from "./typefaces";
 
 export function Layout({ children }: { children: ReactNode }) {
+  const { slug } = useParams();
+  const typeface = (slug && findProject(slug)?.typeface) || "site";
+
   return (
-    <html lang="en" className="scheme-light-dark">
+    <html lang="en" data-typeface={typeface} className="scheme-light-dark">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {typefaceFiles[typeface].map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <Meta />
         <Links />
       </head>

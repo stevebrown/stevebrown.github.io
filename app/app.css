@@ -1,12 +1,27 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /*
  * Design tokens go in @theme, and Tailwind makes utilities from them.
- * These four use the browser's own colors until the visual design is decided.
+ * The four colors use the browser's own colors until the visual design is decided.
  */
 @theme {
+  /* Headings. */
+  --font-display: "Radio Canada Big Variable", "Radio Canada Big Fallback", Arial, sans-serif;
+  /* Everything else. Tailwind uses this one for the whole page. */
+  --font-sans: "Radio Canada Variable", "Radio Canada Fallback", Arial, sans-serif;
+
   --color-page: Canvas;
   --color-ink: CanvasText;
   --color-highlight: Highlight;
   --color-highlight-ink: HighlightText;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
 }

@@ -1,0 +1,23 @@
+// Written by `npm run images`. Change scripts/image-sources.ts instead of this file.
+export const images = {
+  "hp-photosmart-8750/printer": { width: 2560, height: 1707, widths: [480, 768, 1280, 1920, 2560] },
+  "hp-photosmart-8750/control-panel": { width: 2560, height: 1707, widths: [480, 768, 1280, 1920, 2560] },
+  "infocus-lp130/projector": { width: 2560, height: 1453, widths: [480, 768, 1280, 1920, 2560] },
+  "infocus-lp130/from-above": { width: 2000, height: 2000, widths: [480, 768, 1280, 2000] },
+  "infocus-lp130/controls": { width: 1200, height: 2400, widths: [480, 768, 1200] },
+  "infocus-lp130/in-hand": { width: 2560, height: 1707, widths: [480, 768, 1280, 1920, 2560] },
+  "infocus-lp130/front": { width: 2560, height: 1707, widths: [480, 768, 1280, 1920, 2560] },
+  "infocus-lp130/top": { width: 1600, height: 1600, widths: [480, 768, 1280, 1600] },
+  "united-healthcare/connect-data": { width: 750, height: 2076, widths: [375, 750] },
+  "united-healthcare/support-level": { width: 750, height: 2118, widths: [375, 750] },
+  "united-healthcare/therapy-message": { width: 750, height: 1624, widths: [375, 750] },
+  "united-healthcare/care-path": { width: 750, height: 2480, widths: [375, 750] },
+  "united-healthcare/health-alert": { width: 750, height: 2050, widths: [375, 750] },
+  "united-healthcare/visit-summary": { width: 750, height: 2234, widths: [375, 750] },
+  "united-healthcare/surgery-day": { width: 750, height: 2166, widths: [375, 750] },
+  "united-healthcare/care-package": { width: 750, height: 1938, widths: [375, 750] },
+  "united-healthcare/mammogram": { width: 750, height: 1808, widths: [375, 750] },
+  "united-healthcare/visit-notes": { width: 750, height: 1640, widths: [375, 750] },
+  "united-healthcare/treatment-plan-sophia": { width: 750, height: 1770, widths: [375, 750] },
+  "united-healthcare/treatment-plan-jimena": { width: 750, height: 1490, widths: [375, 750] },
+} as const;
