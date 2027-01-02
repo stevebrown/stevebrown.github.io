@@ -7,30 +7,27 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useParams,
 } from "react-router";
-import radioCanadaBig from "@fontsource-variable/radio-canada-big/files/radio-canada-big-latin-wght-normal.woff2?url";
-import radioCanada from "@fontsource-variable/radio-canada/files/radio-canada-latin-wght-normal.woff2?url";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { SiteMenu } from "./components/site-menu";
+import { findProject } from "./data/projects";
 import { site } from "./site";
-
-// Loading the typefaces early keeps the stand-in font from showing for long.
-export const links: Route.LinksFunction = () =>
-  [radioCanadaBig, radioCanada].map((href) => ({
-    rel: "preload",
-    href,
-    as: "font",
-    type: "font/woff2",
-    crossOrigin: "anonymous",
-  }));
+import { typefaceFiles } from "./typefaces";
 
 export function Layout({ children }: { children: ReactNode }) {
+  const { slug } = useParams();
+  const typeface = (slug && findProject(slug)?.typeface) || "site";
+
   return (
-    <html lang="en" className="scheme-light-dark">
+    <html lang="en" data-typeface={typeface} className="scheme-light-dark">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {typefaceFiles[typeface].map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <Meta />
         <Links />
       </head>

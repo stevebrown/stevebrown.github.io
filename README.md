@@ -41,6 +41,15 @@ This repository is public, so don't commit confidential images or text, even on 
 
 Headings use Radio Canada Big and everything else uses Radio Canada. Both are open source and served from this site. They're set in `app/fonts.css`, and the `--font-display` and `--font-sans` tokens in `app/app.css` say where each is used.
 
+Projects that come from a presentation keep its typefaces. Set `typeface` on the project in `app/data/projects.ts`:
+
+| `typeface` | Headings | Everything else |
+| --- | --- | --- |
+| `united-healthcare` | Gelasio | Inter |
+| `design-system-playbook` | Lato | Lato |
+| `credit-union-research` | Roboto Slab | Lato |
+| `credit-union-storefront` | Lexend | Lexend |
+
 ## Publishing
 
 Every push to `master` is built, tested and published by `.github/workflows/deploy.yml`. If a test fails, nothing is published. Pull requests are only built and tested. In the repository's **Settings > Pages**, **Source** must be set to **GitHub Actions**.

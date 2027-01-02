@@ -80,3 +80,47 @@ test("<Picture> uses AVIF at a size that suits the screen", async ({ page }) => 
   expect(shownWidth).toBeGreaterThanOrEqual(neededWidth);
   expect(shownWidth).toBeLessThan(neededWidth * 2);
 });
+
+const projectTypefaces = [
+  { typeface: "united-healthcare", heading: "Gelasio Variable", text: "Inter Variable" },
+  { typeface: "design-system-playbook", heading: "Lato", text: "Lato" },
+  { typeface: "credit-union-research", heading: "Roboto Slab Variable", text: "Lato" },
+  { typeface: "credit-union-storefront", heading: "Lexend Variable", text: "Lexend Variable" },
+];
+
+for (const { typeface, heading, text } of projectTypefaces) {
+  test(`${typeface} pages use their own typefaces`, async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const used = await page.evaluate(async (name) => {
+      document.documentElement.dataset.typeface = name;
+      const firstFont = (selector: string): string => {
+        const element = document.querySelector(selector);
+        if (!element) throw new Error(`${selector} is missing`);
+        return getComputedStyle(element).fontFamily.split(",")[0]?.replaceAll('"', "") ?? "";
+      };
+      const fonts = { heading: firstFont("h1"), text: firstFont("#main p") };
+      await document.fonts.ready;
+      const loaded = [...document.fonts]
+        .filter(({ status }) => status === "loaded")
+        .map(({ family }) => family.replaceAll('"', ""));
+      return { ...fonts, loaded };
+    }, typeface);
+
+    expect(used).toMatchObject({ heading, text });
+    expect(used.loaded).toEqual(expect.arrayContaining([heading, text]));
+  });
+}
+
+test("a page only downloads its own typefaces, and loads them first", async ({ page }) => {
+  const files: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() === "font") files.push(new URL(request.url()).pathname);
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const preloaded = await page
+    .locator('link[rel="preload"][as="font"]')
+    .evaluateAll((links) => links.map((link) => new URL((link as HTMLLinkElement).href).pathname));
+
+  expect(preloaded).toHaveLength(2);
+  expect([...new Set(files)].sort()).toEqual([...preloaded].sort());
+});
