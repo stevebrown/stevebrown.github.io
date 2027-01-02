@@ -1,0 +1,39 @@
+/*
+ * The site's typefaces, served from this site rather than Google Fonts.
+ * To change them, swap the packages here, the two font tokens in app.css and the preloads in root.tsx.
+ */
+@import "@fontsource-variable/radio-canada-big";
+@import "@fontsource-variable/radio-canada";
+
+/*
+ * Stand-ins shown while the typefaces load: Arial, scaled to take up the same space,
+ * so the page doesn't shift when they arrive.
+ */
+@font-face {
+  font-family: "Radio Canada Big Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 94.97%;
+  ascent-override: 104.77%;
+  descent-override: 32.11%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Radio Canada Fallback";
+  font-weight: 300 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 103.68%;
+  ascent-override: 91.14%;
+  descent-override: 24.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Radio Canada Fallback";
+  font-weight: 600 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 100.7%;
+  ascent-override: 93.84%;
+  descent-override: 25.32%;
+  line-gap-override: 0%;
+}

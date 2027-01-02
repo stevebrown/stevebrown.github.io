@@ -8,10 +8,22 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import radioCanadaBig from "@fontsource-variable/radio-canada-big/files/radio-canada-big-latin-wght-normal.woff2?url";
+import radioCanada from "@fontsource-variable/radio-canada/files/radio-canada-latin-wght-normal.woff2?url";
 import type { Route } from "./+types/root";
 import "./app.css";
 import { SiteMenu } from "./components/site-menu";
 import { site } from "./site";
+
+// Loading the typefaces early keeps the stand-in font from showing for long.
+export const links: Route.LinksFunction = () =>
+  [radioCanadaBig, radioCanada].map((href) => ({
+    rel: "preload",
+    href,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  }));
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

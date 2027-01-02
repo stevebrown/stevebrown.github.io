@@ -23,7 +23,23 @@ The first time, run `npx playwright install chromium webkit` to download the tes
 
 Add an entry to `app/data/projects.ts`. The build creates its page at `/projects/<slug>/`.
 
+## Images
+
+Photos and app screens are in `public/images/<project>/` as AVIF, with WebP for older browsers, at several widths. Icons and illustrations are SVG in the same folders.
+
+The full-size originals aren't in this repository. To add or replace a photo or screen:
+
+1. Once per computer, create `.env` with the folder that holds the originals: `IMAGE_MASTERS="/path/to/originals"`.
+2. Add the image to `scripts/image-sources.ts`.
+3. Run `npm run images` and commit what it writes. Only new or changed originals are processed.
+
+Show it on a page with `<Picture name="infocus-lp130/projector" alt="…" sizes="100vw" />` from `app/components/picture.tsx`. TypeScript checks the name.
+
 This repository is public, so don't commit confidential images or text, even on a branch.
+
+## Typefaces
+
+Headings use Radio Canada Big and everything else uses Radio Canada. Both are open source and served from this site. They're set in `app/fonts.css`, and the `--font-display` and `--font-sans` tokens in `app/app.css` say where each is used.
 
 ## Publishing
 

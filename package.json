@@ -11,10 +11,13 @@
     "preview": "http-server build/client -a 127.0.0.1 -p 4180 -c-1",
     "typecheck": "react-router typegen && tsc",
     "test": "npm run build && playwright test",
-    "test:ui": "npm run build && playwright test --ui"
+    "test:ui": "npm run build && playwright test --ui",
+    "images": "node --env-file-if-exists=.env scripts/build-images.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/radio-canada": "^6.0.2",
+    "@fontsource-variable/radio-canada-big": "^6.0.2",
     "@react-router/node": "^8.5.5",
     "isbot": "^5.2.10",
     "lucide-react": "^1.96.0",
@@ -30,6 +33,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "http-server": "^14.1.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
